@@ -1,0 +1,109 @@
+<Window x:Class="App1_Gestion_Escape_Rooms.Views.SalaView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión de salas"
+        Height="620" Width="950"
+        WindowStartupLocation="CenterOwner"
+        Background="#F5F5F5">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="GESTIÓN DE SALAS"
+                   FontSize="24"
+                   FontWeight="Bold"
+                   Foreground="#2C3E50"
+                   HorizontalAlignment="Center"
+                   Margin="0,0,0,15"/>
+
+        <GroupBox Header="Listado de salas" Grid.Row="1" Margin="0,0,0,10" Background="#E8F0FE" BorderBrush="#B0C4DE">
+            <DataGrid ItemsSource="{Binding Salas}"
+                      SelectedItem="{Binding SalaSeleccionada, Mode=TwoWay}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      CanUserAddRows="False"
+                      SelectionMode="Single"
+                      Background="White"
+                      AlternatingRowBackground="#F0F8FF">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding IdSala}" Width="40"/>
+                    <DataGridTextColumn Header="Nombre" Binding="{Binding Nombre}" Width="*"/>
+                    <DataGridTextColumn Header="Temática" Binding="{Binding IdTematicaNavigation.Nombre}" Width="*"/>
+                    <DataGridTextColumn Header="Dificultad" Binding="{Binding Dificultad}" Width="80"/>
+                    <DataGridTextColumn Header="Duración (min)" Binding="{Binding DuracionMaxMin}" Width="100"/>
+                    <DataGridTextColumn Header="Mín." Binding="{Binding MinJugadores}" Width="45"/>
+                    <DataGridTextColumn Header="Máx." Binding="{Binding MaxJugadores}" Width="45"/>
+                    <DataGridTextColumn Header="Precio (€)" Binding="{Binding Precio, StringFormat=N2}" Width="75"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <GroupBox Header="Datos de la sala" Grid.Row="2" Background="#E8F0FE" BorderBrush="#B0C4DE">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="110"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Label Content="Nombre:" Grid.Row="0" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SalaSeleccionada.Nombre, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Grid.Row="0" Grid.Column="1" Margin="5" MaxLength="100"/>
+
+                <!-- ComboBox para la tematica -->
+                <Label Content="Temática:" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding Tematicas}"
+                          DisplayMemberPath="Nombre"
+                          SelectedValuePath="IdTematica"
+                          SelectedValue="{Binding SalaSeleccionada.IdTematica, Mode=TwoWay}"
+                          Grid.Row="0" Grid.Column="3" Margin="5"/>
+
+                <Label Content="Dificultad:" Grid.Row="1" Grid.Column="0" VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding Dificultades}"
+                          SelectedItem="{Binding SalaSeleccionada.Dificultad, Mode=TwoWay}"
+                          Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+                <Label Content="Duración (min):" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SalaSeleccionada.DuracionMaxMin, Mode=TwoWay}"
+                         Grid.Row="1" Grid.Column="3" Margin="5"/>
+
+                <Label Content="Mín. jugadores:" Grid.Row="2" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SalaSeleccionada.MinJugadores, Mode=TwoWay}"
+                         Grid.Row="2" Grid.Column="1" Margin="5"/>
+
+                <Label Content="Máx. jugadores:" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding SalaSeleccionada.MaxJugadores, Mode=TwoWay}"
+                         Grid.Row="2" Grid.Column="3" Margin="5"/>
+
+                <Label Content="Precio (€):" Grid.Row="3" Grid.Column="0" VerticalAlignment="Center"/>
+                <TextBox Text="{Binding PrecioTexto, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         Grid.Row="3" Grid.Column="1" Margin="5"/>
+
+                <StackPanel Grid.Row="4" Grid.ColumnSpan="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <Button Content="Recargar" Width="90" Height="30" Margin="0,0,10,0" Command="{Binding CargarCommand}"/>
+                    <Button Content="Nueva" Width="90" Height="30" Margin="0,0,10,0" Command="{Binding NuevoCommand}"
+                            Background="#3498DB" Foreground="White" FontWeight="Bold"/>
+                    <Button Content="Guardar" Width="90" Height="30" Margin="0,0,10,0" Command="{Binding GuardarCommand}"
+                            Background="#27AE60" Foreground="White" FontWeight="Bold"/>
+                    <Button Content="Eliminar" Width="90" Height="30" Command="{Binding EliminarCommand}"
+                            Background="#E74C3C" Foreground="White" FontWeight="Bold"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <TextBlock Grid.Row="3" Text="{Binding Mensaje}" Foreground="Gray" Margin="0,8,0,0"/>
+    </Grid>
+</Window>

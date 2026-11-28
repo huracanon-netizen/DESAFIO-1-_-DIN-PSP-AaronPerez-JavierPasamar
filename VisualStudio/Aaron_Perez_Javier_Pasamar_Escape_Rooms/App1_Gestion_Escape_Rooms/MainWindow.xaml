@@ -1,0 +1,70 @@
+﻿<Window x:Class="App1_Gestion_Escape_Rooms.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestión Escape Rooms"
+        Height="560" Width="820"
+        MinHeight="500" MinWidth="700"
+        WindowStartupLocation="CenterScreen">
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Padding="3">
+            <MenuItem Header="_Gestión">
+                <MenuItem Header="Clientes" Click="Clientes_Click"/>
+                <MenuItem Header="Temáticas" Click="Tematicas_Click"/>
+                <MenuItem Header="Salas" Click="Salas_Click"/>
+                <MenuItem Header="Monitores" Click="Monitores_Click"/>
+                <MenuItem Header="Reservas" Click="Reservas_Click"/>
+                <Separator/>
+                <MenuItem Header="Salir" Click="Salir_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Procesar">
+                <MenuItem Header="Enviar partida a la App 2" Click="Procesar_Click"/>
+                <MenuItem Header="Ver resultados" Click="Resultados_Click"/>
+            </MenuItem>
+            <MenuItem Header="_Ayuda">
+                <MenuItem Header="Acerca de" Click="AcercaDe_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <Grid Background="#2C3E50">
+            <Border Width="460"
+                    Padding="30"
+                    Background="#ECF0F1"
+                    CornerRadius="15"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+                <StackPanel>
+                    <Image Source="/Imagenes/logo.png" Height="100" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="GESTIÓN DE ESCAPE ROOMS"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#2C3E50"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Botones (hacen lo mismo que el menu) -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Button Grid.Row="0" Grid.Column="0" Content="Clientes" Height="40" Margin="5" Background="#2C3E50" Foreground="White" Click="Clientes_Click"/>
+                        <Button Grid.Row="0" Grid.Column="1" Content="Salas" Height="40" Margin="5" Background="#2C3E50" Foreground="White" Click="Salas_Click"/>
+                        <Button Grid.Row="1" Grid.Column="0" Content="Reservas" Height="40" Margin="5" Background="#2C3E50" Foreground="White" Click="Reservas_Click"/>
+                        <Button Grid.Row="1" Grid.Column="1" Content="Monitores" Height="40" Margin="5" Background="#2C3E50" Foreground="White" Click="Monitores_Click"/>
+                        <Button Grid.Row="2" Grid.Column="0" Content="Enviar partida" Height="40" Margin="5" Background="#27AE60" Foreground="White" Click="Procesar_Click"/>
+                        <Button Grid.Row="2" Grid.Column="1" Content="Resultados" Height="40" Margin="5" Background="#27AE60" Foreground="White" Click="Resultados_Click"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</Window>

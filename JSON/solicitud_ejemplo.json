@@ -1,0 +1,16 @@
+{
+  "idSolicitud": "SOL-2026-004",
+  "reserva": {
+    "idReserva": 1,
+    "sala": "La Cripta",
+    "numJugadores": 4,
+    "minJugadores": 3,
+    "maxJugadores": 6,
+    "valida": true
+  },
+  "partida": {
+    "tiempoSegundos": 3240,
+    "duracionMaxMin": 60,
+    "pistasUsadas": 2
+  }
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "IdPeticion": "SOL-2026-004",
+    "FechaHoraRecepcion": "2026-11-28T20:07:37.2717169+01:00",
+    "TipoOperacion": "C\u00E1lculo de puntuaci\u00F3n",
+    "EstadoFinal": "Procesada correctamente",
+    "ErrorTecnico": null,
+    "CampoError": null,
+    "Detalle": null,
+    "Puntuacion": 780,
+    "Clasificacion": "Excelente",
+    "JsonRecibido": "{\u0022idSolicitud\u0022:\u0022SOL-2026-004\u0022,\u0022reserva\u0022:{\u0022idReserva\u0022:1,\u0022sala\u0022:\u0022La Cripta\u0022,\u0022numJugadores\u0022:4,\u0022minJugadores\u0022:3,\u0022maxJugadores\u0022:6,\u0022valida\u0022:true},\u0022partida\u0022:{\u0022tiempoSegundos\u0022:3240,\u0022duracionMaxMin\u0022:60,\u0022pistasUsadas\u0022:2}}"
+  },
+  {
+    "IdPeticion": "SOL-2026-005",
+    "FechaHoraRecepcion": "2026-11-28T20:07:42.4487619+01:00",
+    "TipoOperacion": "C\u00E1lculo de puntuaci\u00F3n",
+    "EstadoFinal": "Error de validaci\u00F3n",
+    "ErrorTecnico": null,
+    "CampoError": "reserva.valida",
+    "Detalle": "La reserva no es v\u00E1lida (no est\u00E1 pagada)",
+    "Puntuacion": null,
+    "Clasificacion": null,
+    "JsonRecibido": "{\u0022idSolicitud\u0022:\u0022SOL-2026-005\u0022,\u0022reserva\u0022:{\u0022idReserva\u0022:3,\u0022sala\u0022:\u0022La Pir\\u00E1mide\u0022,\u0022numJugadores\u0022:5,\u0022minJugadores\u0022:2,\u0022maxJugadores\u0022:6,\u0022valida\u0022:false},\u0022partida\u0022:{\u0022tiempoSegundos\u0022:2400,\u0022duracionMaxMin\u0022:60,\u0022pistasUsadas\u0022:1}}"
+  },
+  {
+    "IdPeticion": "SOL-2026-006",
+    "FechaHoraRecepcion": "2026-11-28T20:07:47.9158666+01:00",
+    "TipoOperacion": "C\u00E1lculo de puntuaci\u00F3n",
+    "EstadoFinal": "Procesada correctamente",
+    "ErrorTecnico": null,
+    "CampoError": null,
+    "Detalle": null,
+    "Puntuacion": 827,
+    "Clasificacion": "Excelente",
+    "JsonRecibido": "{\u0022idSolicitud\u0022:\u0022SOL-2026-006\u0022,\u0022reserva\u0022:{\u0022idReserva\u0022:4,\u0022sala\u0022:\u0022La Nave\u0022,\u0022numJugadores\u0022:4,\u0022minJugadores\u0022:3,\u0022maxJugadores\u0022:6,\u0022valida\u0022:true},\u0022partida\u0022:{\u0022tiempoSegundos\u0022:3900,\u0022duracionMaxMin\u0022:75,\u0022pistasUsadas\u0022:0}}"
+  }
+]

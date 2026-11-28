@@ -1,0 +1,8 @@
+{
+  "idSolicitud": "SOL-2026-005",
+  "estado": "Error de validación",
+  "campoError": "reserva.valida",
+  "detalle": "La reserva no es válida (no está pagada)",
+  "puntuacion": null,
+  "clasificacion": null
+}

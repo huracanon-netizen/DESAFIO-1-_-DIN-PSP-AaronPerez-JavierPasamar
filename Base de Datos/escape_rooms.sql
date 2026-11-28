@@ -22,10 +22,11 @@ CREATE TABLE Monitor (
   idMonitor INT PRIMARY KEY AUTO_INCREMENT NOT NULL UNIQUE,
   dni VARCHAR(9) NOT NULL UNIQUE,
   nombre VARCHAR(100) NOT NULL,
-  activo INT NOT NULL DEFAULT 1
+  activo BOOLEAN NOT NULL DEFAULT 1
 );
 
 
+-- Si se borra una tematica la sala NO se borra, se queda sin tematica (SET NULL)
 CREATE TABLE Sala (
   idSala INT PRIMARY KEY AUTO_INCREMENT NOT NULL UNIQUE,
   nombre VARCHAR(100) NOT NULL UNIQUE,
@@ -40,6 +41,8 @@ CREATE TABLE Sala (
 );
 
 
+-- Tabla intermedia de la relacion N:N entre Monitor y Sala.
+-- Tiene atributos propios: nivel_certificacion y fecha_alta
 CREATE TABLE Monitor_has_Sala (
   Monitor_idMonitor INT NOT NULL,
   Sala_idSala INT NOT NULL,
@@ -53,11 +56,12 @@ CREATE TABLE Monitor_has_Sala (
 );
 
 
+-- Relacion 1:N con Cliente y con Sala. Si se borra el cliente o la sala se borran sus reservas (CASCADE)
 CREATE TABLE Reserva (
   idReserva INT PRIMARY KEY AUTO_INCREMENT NOT NULL UNIQUE,
   fecha_hora DATETIME NOT NULL,
   num_jugadores INT NOT NULL,
-  pagada INT NOT NULL DEFAULT 0,
+  pagada BOOLEAN NOT NULL DEFAULT 0,
   Cliente_idCliente INT NOT NULL,
   Sala_idSala INT NOT NULL,
   UNIQUE (Sala_idSala, fecha_hora),
@@ -68,6 +72,7 @@ CREATE TABLE Reserva (
 );
 
 
+-- Aqui se guardan los datos que devuelve la App 2 despues de procesar la partida
 CREATE TABLE Resultado (
   idResultado INT PRIMARY KEY AUTO_INCREMENT NOT NULL UNIQUE,
   id_solicitud VARCHAR(20) NOT NULL UNIQUE,
